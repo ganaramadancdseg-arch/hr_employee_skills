@@ -1,0 +1,38 @@
+<odoo>
+
+        <menuitem id="menu_hr_skills_reports_parent"
+              name=" Reports of Skills"
+              parent="hr_skills.hr_employee_skill_report_menu"
+              sequence="10"/>
+
+
+    <menuitem id="menu_hr_skills_pivot_sub"
+              name=" Skills Matrix"
+              parent="menu_hr_skills_reports_parent"
+              action="action_employee_skills_pivot"
+              sequence="20"
+    />
+
+
+
+    <menuitem id="menu_hr_skills_excel_wizard"
+              name=" Excel Report"
+              parent="menu_hr_skills_reports_parent"
+              action="action_hr_skills_report_wizard"
+              sequence="20"/>
+
+
+    <menuitem id="menu_hr_skills_root"
+              name="Skills"
+              parent="hr.menu_hr_root"
+              sequence="15"/>
+
+    <menuitem id="menu_hr_skills"
+              name="Employee Skills"
+              parent="menu_hr_skills_root"
+              action="action_employee_skills"
+              sequence="1"/>
+
+
+
+</odoo>

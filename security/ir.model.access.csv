@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_skills_employee,Skills Employee,model_hr_employee_skills,hr_employee__skills.group_skills_employee,1,1,1,0
+access_skills_leader,Skills Leader,model_hr_employee_skills,hr_employee__skills.group_skills_team_leader,1,1,1,0
+access_skills_manager,Skills Manager,model_hr_employee_skills,hr_employee__skills.group_skills_manager,1,1,1,1
+access_wizard_employee,Wizard Employee,model_hr_employee_skills_report_wizard,hr_employee__skills.group_skills_employee,1,1,1,0
+access_wizard_leader,Wizard Leader,model_hr_employee_skills_report_wizard,hr_employee__skills.group_skills_team_leader,1,1,1,0
+access_wizard_manager,Wizard Manager,model_hr_employee_skills_report_wizard,hr_employee__skills.group_skills_manager,1,1,1,1
+access_hr_employee_skills_portal,hr.employee.skills.portal,model_hr_employee_skills,base.group_portal,1,0,0,0

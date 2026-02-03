@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ========== FORM VIEW ========== -->
+    <record id="view_employee_skill_form" model="ir.ui.view">
+        <field name="name">hr.employee.skills.form</field>
+        <field name="model">hr.employee.skills</field>
+        <field name="arch" type="xml">
+            <form string="Employee Skill">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="skill_name" placeholder="e.g. Python Programming"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="department_id" readonly="1"/>
+                        </group>
+                        <group string="Skill Details">
+                           <field name="skill_level"/>
+                        </group>
+                    </group>
+                    <group string="Certification Details">
+                        <group>
+                            <field name="certification_date"/>
+                            <field name="valid_until"/>
+                        </group>
+                        <group>
+                            <field name="skill_duration" readonly="1"/>
+                            <field name="is_expired" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Add certification details..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== LIST VIEW ========== -->
+    <record id="view_employee_skill_tree" model="ir.ui.view">
+        <field name="name">hr.employee.skills.tree</field>
+        <field name="model">hr.employee.skills</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_expired == True"
+                  decoration-warning="is_expiring_soon == True"
+                  multi_edit="1">
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="skill_name"/>
+                <field name="skill_level"
+                       widget="badge"
+                       decoration-success="skill_level == 'expert'"
+                       decoration-primary="skill_level == 'advanced'"
+                       decoration-warning="skill_level == 'intermediate'"
+                       decoration-muted="skill_level == 'beginner'"/>
+                <field name="certification_date" optional="show"/>
+                <field name="valid_until" optional="show"/>
+                <field name="skill_duration"/>
+                <field name="is_expired"/>
+            </list>
+        </field>
+    </record>
+
+
+
+
+
+
+
+
+    <record id="view_employee_skill_kanban" model="ir.ui.view">
+        <field name="name">hr.employee.skills.kanban</field>
+        <field name="model">hr.employee.skills</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="skill_level" create_empty="1" fold="0">
+                <field name="skill_name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="skill_level"/>
+                <field name="is_expired"/>
+                <field name="is_expiring_soon"/>
+                <field name="certification_date"/>
+                <field name="valid_until"/>
+                <field name="skill_duration"/>
+
+                <templates>
+                    <t t-name="card">
+                         <div class="oe_kanban_card oe_kanban_global_click">
+
+
+                            <div class="o_kanban_record_title fw-bold mb-2">
+                                <field name="skill_name"/>
+                            </div>
+
+                            <div class="o_kanban_record_body text-muted small mb-2">
+                                <div><field name="employee_id"/></div>
+                                <div><i class="fa fa-building me-1"/> <field name="department_id"/></div>
+                            </div>
+
+
+
+                            <div class="small mb-1">
+                                <span class="text-muted">Certified:</span> <field name="certification_date"/>
+                            </div>
+
+                             <div class="small mb-2">
+                                 <t t-if="record.is_expired.raw_value">
+                                     <span class="text-danger">(Expired)</span>
+                                 </t>
+                                 <t t-elif="record.is_expiring_soon.raw_value">
+                                     <span class="text-warning">(Soon)</span>
+                                 </t>
+                                 <t t-else="">
+                                     <span class="text-success">(Active)</span>
+                                 </t>
+                             </div>
+
+
+
+
+
+
+                            <div class="small text-end border-top pt-1 mt-1">
+                                <span class="text-muted"><field name="skill_duration"/> days</span>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+
+
+
+
+
+    <!-- ========== ACTION ========== -->
+    <record id="action_employee_skills" model="ir.actions.act_window">
+        <field name="name">Employee Skills</field>
+        <field name="res_model">hr.employee.skills</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first skill record!
+            </p>
+        </field>
+    </record>
+
+
+
+</odoo>
