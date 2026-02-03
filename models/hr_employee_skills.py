@@ -18,7 +18,6 @@ class HrEmployeeSkills(models.Model):
     _name = 'hr.employee.skills'
     _description = 'Employee Skills'
 
-    # Required fields from task
     employee_id = fields.Many2one(
         'hr.employee',
         string="Employee",
@@ -41,7 +40,6 @@ class HrEmployeeSkills(models.Model):
     valid_until = fields.Date(string="Valid Until")
     notes = fields.Text(string="Notes")
 
-    # Computed fields from task
     skill_duration = fields.Integer(
         string="Duration (Days)",
         compute="_compute_skill_duration",
@@ -53,7 +51,6 @@ class HrEmployeeSkills(models.Model):
         store=True
     )
 
-    # Extra: Useful for highlighting in views
     is_expiring_soon = fields.Boolean(
         string="Expiring Soon",
         compute="_compute_is_expiring_soon",
@@ -66,7 +63,7 @@ class HrEmployeeSkills(models.Model):
         for record in self:
             if record.certification_date:
                 delta = (today - record.certification_date).days
-                record.skill_duration = max(delta, 0)  # تمنع السالب
+                record.skill_duration = max(delta, 0)  
             else:
                 record.skill_duration = 0
 
